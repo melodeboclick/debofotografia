@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Plantillas Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090d;
+      --card: #13131b;
+      --accent: #6366f1;
+      --accent-2: #ff4522;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px 24px;
+    }
+
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* CUADRÍCULA DE CUADRADOS */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    /* CADA CUADRADO CARGA AUTOMÁTICAMENTE SU HTML */
+    .template-square {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .template-square:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 28px 65px rgba(99, 102, 241, 0.25);
+    }
+
+    /* CONTENEDOR DE LA MINIATURA EN VIVO (IFRAME ESCALADO) */
+    .live-preview-box {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none; /* Evita que el iframe capture el clic en lugar del enlace */
+    }
+
+    .live-preview-box iframe {
+      width: 1280px;
+      height: 1280px;
+      border: none;
+      transform-origin: top left;
+      /* Escala automática ajustada por JS según el ancho exacto del cuadrado */
+      transition: transform 0.5s ease;
+    }
+
+    .template-square:hover .live-preview-box iframe {
+      filter: brightness(1.08);
+    }
+
+    /* Degradé inferior para que el título se lea perfecto */
+    .template-square::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(9, 9, 13, 0.96) 16%,
+        rgba(9, 9, 13, 0.4) 55%,
+        transparent 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .open-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 3;
+      background: rgba(9, 9, 13, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .template-square:hover .open-badge {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    .square-info {
+      position: relative;
+      z-index: 3;
+    }
+
+    .square-info span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .square-info h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .square-info p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Selecciona una Plantilla</h1>
+      <p>Vista previa en vivo: haz clic en cualquier diseño para abrirlo en pantalla completa.</p>
+    </header>
+
+    <div class="templates-grid">
+
+      
+      <a href="modelo-1.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-1.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 01</span>
+          <p>Modelo 1</p>
+        </div>
+      </a>
+
+     
+      <a href="modelo-2.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-2.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 02</span>
+          <p>Modelo 2.</p>
+        </div>
+      </a>
+
+      
+      <a href="modelo-3.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-3.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 03</span>
+          <p>Modelo 3.</p>
+        </div>
+      </a>
+
+      <a href="modelo-4.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-4.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 04</span>
+          <p>Modelo 4.</p>
+        </div>
+      </a>
+
+      <a href="modelo-5.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-5.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 05</span>
+          <p>Modelo 5.</p>
+        </div>
+      </a>
+
+      <a href="modelo-6.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-6.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 06</span>
+          <p>Modelo 6.</p>
+        </div>
+      </a>
+
+      <a href="modelo-7.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-7.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 07</span>
+          <p>Modelo 7.</p>
+        </div>
+      </a>
+
+      <a href="modelo-8.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-8.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 08</span>
+          <p>Modelo 8.</p>
+        </div>
+      </a>
+
+      <a href="modelo-9.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-9.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 09</span>
+          <p>Modelo 9.</p>
+        </div>
+      </a>
+
+      <a href="modelo-10.html" target="_blank" class="template-square">
+        <span class="open-badge">Abrir Demo ↗</span>
+        <div class="live-preview-box">
+          <iframe src="modelo-10.html" loading="lazy" tabindex="-1"></iframe>
+        </div>
+        <div class="square-info">
+          <span>Modelo 10</span>
+          <p>Modelo 10.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    // Ajusta automáticamente la escala del iframe (1280px) al tamaño real de cada cuadrado en cualquier pantalla
+    function scaleThumbnails() {
+      document.querySelectorAll('.template-square').forEach(square => {
+        const iframe = square.querySelector('iframe');
+        if (!iframe) return;
+        const scale = square.clientWidth / 1280;
+        iframe.style.transform = `scale(${scale})`;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', scaleThumbnails);
+    window.addEventListener('resize', scaleThumbnails);
+  </script>
+
+</body>
+</html>
